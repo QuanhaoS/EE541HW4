@@ -1,0 +1,18 @@
+
+--- Comparative analysis: K-means (Part a) vs GMM/EM (Part b) ---
+
+Differences:
+- K-means assumes spherical, equal-sized clusters and assigns each point to the nearest centroid.
+- GMM/EM models each component as a Gaussian with its own mean and covariance, so it can capture
+  elliptical shapes and different spreads (e.g. Head is larger and more spread than the two ears).
+
+Plot differences:
+- On this cluster dataset, the two ears (Ear_Left, Ear_Right) are compact and well separated;
+  Head is more diffuse in the center. GMM can fit ellipses to each group, often giving better
+  boundaries between Head and the ears. K-means boundaries are Voronoi (linear in 2D), which
+  can misclassify points near the boundary.
+
+Performance:
+- GMM/EM typically performs better when clusters have different shapes or sizes (as here).
+  Compare overall accuracy and per-class accuracy from the confusion matrices of part (a) and
+  part (b) to see which method gives higher accuracy on the true labels.
